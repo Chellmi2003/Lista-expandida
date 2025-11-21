@@ -1,0 +1,93 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #050505;
+    background-size: cover;
+}
+
+
+.card {
+    width: 420px;
+    padding: 30px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(0, 255, 100, 0.25);
+    box-shadow: 0 0 25px rgba(0, 255, 90, 0.25);
+    backdrop-filter: blur(10px);
+    animation: fadeIn 1s ease-in-out;
+}
+
+.card h2 {
+    color: #22ff55;
+    text-align: center;
+    margin-bottom: 20px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+
+.neon-list {
+    list-style: none;
+}
+
+.neon-list li {
+    position: relative;
+    margin: 12px 0;
+    padding: 12px 15px;
+    background: rgba(0, 0, 0, 0.35);
+    border-left: 3px solid #25ff63;
+    border-radius: 8px;
+    cursor: pointer;
+    overflow: hidden;
+    transition: 0.4s ease;
+}
+
+.neon-list li::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, #25ff63, #00ffbf);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s ease;
+    z-index: 0;
+    border-radius: 8px;
+}
+
+.neon-list li:hover::before {
+    transform: scaleX(1);
+}
+
+.neon-list li span {
+    position: relative;
+    z-index: 2;
+    color: #cfcfcf;
+    transition: 0.3s;
+}
+
+.neon-list li:hover span {
+    color: #111;
+    font-weight: 500;
+}
+
+
+.neon-list li:hover {
+    box-shadow: 0 0 18px rgba(0, 255, 140, 0.4);
+    transform: translateX(10px);
+}
+
+@keyframes fadeIn {
+    0% { opacity: 0; transform: translateY(20px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
